@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do Profissional | Lympha</title>
+  <meta name="description" content="Portal do Lympha para profissionais da saúde: crie a sua conta e conecte-se aos pacientes que autorizarem.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5b6bd6">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/estilo.css">
+</head>
+<body data-pagina="principal">
+  <main class="documento portal">
+    <a class="voltar" href="../"><img src="../assets/img/icone-192.png" alt="">Lympha</a>
+
+    <!-- Entrar -->
+    <section id="vista-entrar" hidden>
+      <h1>Área do Profissional</h1>
+      <p class="atualizado">Entre com a sua conta. Você só vê dados de pacientes que autorizarem o seu acesso.</p>
+      <form id="form-entrar" class="formulario" novalidate>
+        <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+        <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+        <p id="aviso-entrar" class="aviso" role="alert" hidden></p>
+        <button class="botao botao-principal" type="submit">Entrar</button>
+      </form>
+      <p class="links-form"><a href="#esqueci">Esqueci a senha</a> · <a href="#cadastro">Criar conta de profissional</a></p>
+    </section>
+
+    <!-- Cadastro -->
+    <section id="vista-cadastro" hidden>
+      <h1>Criar conta de profissional</h1>
+      <p class="atualizado">Para médicos, fisioterapeutas, nutricionistas e outros profissionais que acompanham pacientes com linfedema ou lipedema.</p>
+
+      <div id="cadastro-feito" class="destaque" hidden>
+        <b>Quase lá.</b> Enviamos um link de confirmação para <b id="email-enviado"></b>. Abra o e-mail (olhe também o spam) e toque em <b>Confirmar e-mail</b> para ativar a conta.
+        <p style="margin:12px 0 0"><a href="#entrar">Ir para a entrada</a></p>
+      </div>
+
+      <form id="form-cadastro" class="formulario" novalidate>
+        <label>Nome completo<input name="nome" autocomplete="name" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required></label>
+        <label>Profissão ou especialidade<select name="especialidade" required></select></label>
+        <div class="duas">
+          <label>Número do registro <span id="conselho" class="suave">no conselho</span><input name="registroNumero" autocomplete="off" required></label>
+          <label>UF do registro<select name="registroUf" required></select></label>
+        </div>
+        <p class="dica">O número do registro é obrigatório. Ele é conferido no site do seu conselho.</p>
+        <div class="duas">
+          <label>Estado onde atende<select name="uf" required></select></label>
+          <label>Cidade<select name="municipioIbge" required></select></label>
+        </div>
+        <label>Clínica ou instituição (opcional)<input name="instituicao" maxlength="120"></label>
+        <label>Senha<input name="senha" type="password" autocomplete="new-password" required></label>
+        <p class="dica">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e um símbolo (como ! @ # ?).</p>
+        <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required></label>
+        <label class="aceite"><input name="aceite" type="checkbox"> <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">termos de uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+        <p id="aviso-cadastro" class="aviso" role="alert" hidden></p>
+        <button class="botao botao-principal" type="submit">Criar conta</button>
+      </form>
+      <p class="links-form">Já tem conta? <a href="#entrar">Entrar</a></p>
+    </section>
+
+    <!-- Esqueci a senha -->
+    <section id="vista-esqueci" hidden>
+      <h1>Recuperar a senha</h1>
+      <p class="atualizado">Informe o e-mail da conta. Enviamos um link para criar uma senha nova.</p>
+      <form id="form-esqueci" class="formulario" novalidate>
+        <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+        <p id="aviso-esqueci" class="aviso" role="status" hidden></p>
+        <button class="botao botao-principal" type="submit">Enviar o link</button>
+      </form>
+      <p class="links-form"><a href="#entrar">Voltar para a entrada</a></p>
+    </section>
+
+    <!-- Reenviar a confirmação -->
+    <section id="vista-reenviar" hidden>
+      <h1>Confirme o seu e-mail</h1>
+      <p class="atualizado">A conta só entra depois de confirmar o e-mail. Podemos enviar o link de novo.</p>
+      <form id="form-reenviar" class="formulario" novalidate>
+        <label>E-mail<input id="reenviar-email" name="email" type="email" required></label>
+        <p id="aviso-reenviar" class="aviso" role="status" hidden></p>
+        <button class="botao botao-principal" type="submit">Reenviar o link</button>
+      </form>
+      <p class="links-form"><a href="#entrar">Voltar para a entrada</a></p>
+    </section>
+
+    <!-- Painel -->
+    <section id="vista-painel" hidden>
+      <h1 id="painel-nome"></h1>
+      <p class="atualizado"><span id="painel-especialidade"></span> · <span id="painel-registro"></span></p>
+      <p id="painel-verificacao" class="selo-estado"></p>
+      <p class="dica">Conta: <span id="painel-email"></span></p>
+
+      <div class="destaque">
+        <b>Pacientes.</b> O vínculo com pacientes ainda está sendo preparado. Quando estiver no ar, você poderá pedir acesso e o paciente decidirá se autoriza. Sem a autorização dele, você não vê nenhum dado.
+      </div>
+
+      <h2>Seus dados</h2>
+      <form id="form-perfil" class="formulario" novalidate>
+        <label>Nome completo<input name="nome" required></label>
+        <label>Telefone com DDD<input name="telefone" type="tel" required></label>
+        <label>Clínica ou instituição<input name="instituicao" maxlength="120"></label>
+        <div class="duas">
+          <label>Estado onde atende<select name="uf" required></select></label>
+          <label>Cidade<select name="municipioIbge" required></select></label>
+        </div>
+        <p class="dica">Para trocar e-mail, profissão ou registro, fale com contato@lympha.com.br.</p>
+        <p id="aviso-perfil" class="aviso" role="status" hidden></p>
+        <button class="botao botao-principal" type="submit">Salvar</button>
+      </form>
+      <p class="links-form"><button id="sair" class="link-botao" type="button">Sair da conta</button></p>
+    </section>
+  </main>
+  <script src="../assets/js/profissional.js"></script>
+</body>
+</html>

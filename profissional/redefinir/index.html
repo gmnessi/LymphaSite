@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar senha nova | Lympha</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5b6bd6">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/estilo.css">
+</head>
+<body data-pagina="redefinir">
+  <main class="documento portal">
+    <a class="voltar" href="../../"><img src="../../assets/img/icone-192.png" alt="">Lympha</a>
+    <h1>Criar senha nova</h1>
+    <form id="form-redefinir" class="formulario" novalidate>
+      <label>Senha nova<input name="senha" type="password" autocomplete="new-password" required></label>
+      <p class="dica">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e um símbolo (como ! @ # ?).</p>
+      <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required></label>
+      <p id="aviso-redefinir" class="aviso" role="alert" hidden></p>
+      <button class="botao botao-principal" type="submit">Salvar a senha</button>
+    </form>
+    <p id="ir-entrar" hidden><a class="botao botao-principal" href="../#entrar">Entrar na Área do Profissional</a></p>
+  </main>
+  <script src="../../assets/js/profissional.js"></script>
+</body>
+</html>
