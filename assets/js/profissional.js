@@ -158,7 +158,7 @@
 
     especialidade.addEventListener('change', function () {
       var achada = ESPECIALIDADES.filter(function (e) { return e[0] === especialidade.value; })[0];
-      $('conselho').textContent = achada ? achada[2] : 'Registro no conselho';
+      $('conselho').textContent = achada ? '(' + achada[2] + ')' : '(conselho)';
     });
     cadastro.elements.uf.addEventListener('change', function () {
       carregarMunicipios(cadastro.elements.uf.value, cidadeCadastro);

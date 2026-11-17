@@ -562,3 +562,19 @@ p { margin: 0 0 1em; }
 .portal .selo-verificado { background: #e9f6f2; color: #226b59; }
 .portal .selo-pendente { background: #fdf3e6; color: #9a5c10; }
 @media (max-width: 480px) { .portal .duas { grid-template-columns: 1fr; } }
+
+/* Ajustes de alinhamento do portal */
+.portal .duas { align-items: end; }
+.portal .duas > label { min-width: 0; justify-content: flex-end; }
+.portal input, .portal select { width: 100%; min-width: 0; }
+.portal .dica { margin-top: -8px; }
+.portal .aceite { align-items: flex-start; }
+.portal .aceite > span { flex: 1; }
+.portal .aceite input { width: auto; flex: none; }
+@media (min-width: 900px) { .portal { max-width: 620px; } }
+@media (max-width: 480px) {
+  .documento.portal { padding: 28px 16px 56px; }
+  .portal .duas { grid-template-columns: 1fr; }
+  .portal .botao { width: 100%; }
+}
+.portal input:not([type=checkbox]), .portal select { height: 50px; }
