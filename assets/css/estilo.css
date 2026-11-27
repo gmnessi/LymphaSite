@@ -449,6 +449,7 @@ p { margin: 0 0 1em; }
 }
 
 /* Aviso */
+.aviso[hidden] { display: none; }
 .aviso {
   display: flex;
   gap: 16px;
@@ -535,46 +536,3 @@ p { margin: 0 0 1em; }
 .documento li { margin-bottom: 6px; }
 .documento .destaque { background: var(--marca-suave); border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px 22px; margin: 20px 0; }
 .documento a { color: var(--indigo); }
-
-/* ---------- Portal do profissional ---------- */
-
-.portal { max-width: 560px; }
-.portal .formulario { display: flex; flex-direction: column; gap: 14px; margin: 24px 0 8px; }
-.portal label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: .95rem; }
-.portal input, .portal select {
-  font: inherit; font-weight: 400; color: var(--texto);
-  padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--borda); background: var(--superficie);
-}
-.portal input:focus, .portal select:focus { outline: 2px solid var(--indigo); outline-offset: 1px; border-color: var(--indigo); }
-.portal .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.portal .suave { font-weight: 400; color: var(--texto-suave); }
-.portal .dica { color: var(--texto-suave); font-size: .88rem; margin: -6px 0 0; line-height: 1.5; }
-.portal .aceite { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
-.portal .aceite input { margin-top: 5px; }
-.portal .links-form { margin-top: 18px; font-size: .95rem; }
-.portal .botao { border: 0; cursor: pointer; font: inherit; font-weight: 700; text-align: center; }
-.portal .botao:disabled { opacity: .6; cursor: wait; }
-.portal .link-botao { background: none; border: 0; padding: 0; font: inherit; color: var(--indigo); text-decoration: underline; cursor: pointer; }
-.portal .aviso { border-radius: 12px; padding: 12px 16px; margin: 0; background: var(--campo); }
-.portal .aviso-erro { background: #fdecef; border-left: 4px solid #d1435b; color: #a02f43; }
-.portal .aviso-ok { background: #e9f6f2; border-left: 4px solid var(--sucesso); color: #226b59; }
-.portal .selo-estado { display: inline-block; border-radius: 12px; padding: 8px 14px; margin: 0 0 10px; font-size: .92rem; font-weight: 700; }
-.portal .selo-verificado { background: #e9f6f2; color: #226b59; }
-.portal .selo-pendente { background: #fdf3e6; color: #9a5c10; }
-@media (max-width: 480px) { .portal .duas { grid-template-columns: 1fr; } }
-
-/* Ajustes de alinhamento do portal */
-.portal .duas { align-items: end; }
-.portal .duas > label { min-width: 0; justify-content: flex-end; }
-.portal input, .portal select { width: 100%; min-width: 0; }
-.portal .dica { margin-top: -8px; }
-.portal .aceite { align-items: flex-start; }
-.portal .aceite > span { flex: 1; }
-.portal .aceite input { width: auto; flex: none; }
-@media (min-width: 900px) { .portal { max-width: 620px; } }
-@media (max-width: 480px) {
-  .documento.portal { padding: 28px 16px 56px; }
-  .portal .duas { grid-template-columns: 1fr; }
-  .portal .botao { width: 100%; }
-}
-.portal input:not([type=checkbox]), .portal select { height: 50px; }

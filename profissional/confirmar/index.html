@@ -11,14 +11,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/estilo.css">
+  <link rel="stylesheet" href="../../assets/css/portal.css">
 </head>
-<body data-pagina="confirmar">
-  <main class="documento portal">
-    <a class="voltar" href="../../"><img src="../../assets/img/icone-192.png" alt="">Lympha</a>
-    <h1>Confirmação de e-mail</h1>
-    <p id="aviso-confirmar" class="aviso" role="status">Confirmando...</p>
-    <p id="ir-entrar" hidden><a class="botao botao-principal" href="../#entrar">Entrar na Área do Profissional</a></p>
-  </main>
+<body data-pagina="confirmar" class="pp">
+  <div class="acesso">
+    <aside class="acesso-marca">
+      <a class="acesso-logo" href="../../"><img src="../../assets/img/icone-192.png" alt="">Lympha</a>
+      <div><h2>O acompanhamento do seu paciente, entre uma consulta e outra.</h2></div>
+      <p class="acesso-rodape">Área do Profissional</p>
+    </aside>
+    <main class="acesso-corpo">
+      <div class="acesso-caixa">
+        <h1>Confirmação de e-mail</h1>
+        <p class="acesso-sub">Estamos ativando a sua conta.</p>
+        <p id="aviso-confirmar" class="aviso" role="status">Confirmando...</p>
+        <p id="ir-entrar" style="margin-top:16px" hidden><a class="botao botao-principal" href="../#entrar">Entrar na Área do Profissional</a></p>
+      </div>
+    </main>
+  </div>
   <script src="../../assets/js/profissional.js"></script>
 </body>
 </html>

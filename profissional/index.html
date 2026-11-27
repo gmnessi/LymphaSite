@@ -6,117 +6,325 @@
   <title>Área do Profissional | Lympha</title>
   <meta name="description" content="Portal do Lympha para profissionais da saúde: crie a sua conta e conecte-se aos pacientes que autorizarem.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#5b6bd6">
+  <meta name="theme-color" content="#4753a7">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Round" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/estilo.css">
+  <link rel="stylesheet" href="../assets/css/portal.css">
 </head>
-<body data-pagina="principal">
-  <main class="documento portal">
-    <a class="voltar" href="../"><img src="../assets/img/icone-192.png" alt="">Lympha</a>
+<body data-pagina="principal" class="pp">
 
-    <!-- Entrar -->
-    <section id="vista-entrar" hidden>
-      <h1>Área do Profissional</h1>
-      <p class="atualizado">Entre com a sua conta. Você só vê dados de pacientes que autorizarem o seu acesso.</p>
-      <form id="form-entrar" class="formulario" novalidate>
-        <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
-        <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
-        <p id="aviso-entrar" class="aviso" role="alert" hidden></p>
-        <button class="botao botao-principal" type="submit">Entrar</button>
-      </form>
-      <p class="links-form"><a href="#esqueci">Esqueci a senha</a> · <a href="#cadastro">Criar conta de profissional</a></p>
-    </section>
+  <!-- Ícones -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-pacientes" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-resumo" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-regua" viewBox="0 0 24 24"><path d="m21.3 15.3-6.6-6.6a1 1 0 0 0-1.4 0L2.7 19.3a1 1 0 0 0 0 1.4l.6.6a1 1 0 0 0 1.4 0"/><path d="M3 3h18v5.5L8.5 21H3z"/><path d="M7 3v3M11 3v4M15 3v3"/></symbol>
+    <symbol id="i-peso" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8.5a6 6 0 0 1 8 0l-2.6 3h-2.8z"/></symbol>
+    <symbol id="i-sintomas" viewBox="0 0 24 24"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></symbol>
+    <symbol id="i-quadro" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-sessao" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1 7.8 7.7 7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-malha" viewBox="0 0 24 24"><path d="M9 3h7v9l3.5 3.5a3.5 3.5 0 0 1-5 5L9 15z"/><path d="M9 7h7"/></symbol>
+    <symbol id="i-conta" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-abre" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
 
-    <!-- Cadastro -->
-    <section id="vista-cadastro" hidden>
-      <h1>Criar conta de profissional</h1>
-      <p class="atualizado">Para médicos, fisioterapeutas, nutricionistas e outros profissionais que acompanham pacientes com linfedema ou lipedema.</p>
+  <!-- Acesso: entrar, cadastrar, recuperar -->
+  <div id="area-publica" class="acesso" hidden>
+    <aside class="acesso-marca">
+      <a class="acesso-logo" href="../"><img src="../assets/img/icone-192.png" alt="">Lympha</a>
+      <div>
+        <h2>O acompanhamento do seu paciente, entre uma consulta e outra.</h2>
+        <ul class="acesso-lista">
+          <li><svg class="ico"><use href="#i-regua"/></svg>Perimetria, peso e sintomas em um só lugar</li>
+          <li><svg class="ico"><use href="#i-pacientes"/></svg>Todos os seus pacientes em uma única tela</li>
+          <li><svg class="ico"><use href="#i-escudo"/></svg>Você só vê os dados de quem autorizar pelo app</li>
+        </ul>
+      </div>
+      <p class="acesso-rodape">Área do Profissional</p>
+    </aside>
 
-      <div id="cadastro-feito" class="destaque" hidden>
-        <b>Quase lá.</b> Enviamos um link de confirmação para <b id="email-enviado"></b>. Abra o e-mail (olhe também o spam) e toque em <b>Confirmar e-mail</b> para ativar a conta.
-        <p style="margin:12px 0 0"><a href="#entrar">Ir para a entrada</a></p>
+    <main class="acesso-corpo">
+      <div class="acesso-caixa">
+        <section id="vista-entrar" hidden>
+          <img class="acesso-logo-grande" src="../assets/img/logo.png" alt="Lympha">
+          <h1>Entrar</h1>
+          <p class="acesso-sub">Acesse a sua conta de profissional.</p>
+          <form id="form-entrar" class="formulario" novalidate>
+            <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+            <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+            <p id="aviso-entrar" class="aviso" role="alert" hidden></p>
+            <button class="botao botao-principal" type="submit">Entrar</button>
+          </form>
+          <p class="links-acesso"><a href="#esqueci">Esqueci a senha</a><a href="#cadastro">Criar conta</a></p>
+        </section>
+
+        <section id="vista-cadastro" hidden>
+          <h1>Criar conta de profissional</h1>
+          <p class="acesso-sub">Para quem acompanha pacientes com linfedema ou lipedema.</p>
+
+          <div id="cadastro-feito" class="cartao-aviso" hidden>
+            <b>Quase lá</b>
+            <p>Enviamos um link de confirmação para <strong id="email-enviado"></strong>. Abra o e-mail (olhe também o spam) para ativar a conta.</p>
+            <div class="acoes-aviso"><a class="botao botao-principal" href="#entrar">Ir para a entrada</a></div>
+          </div>
+
+          <div id="cadastro-existe" class="cartao-aviso" role="alert" hidden>
+            <b>Você já tem cadastro</b>
+            <p id="cadastro-existe-texto"></p>
+            <div class="acoes-aviso">
+              <a class="botao botao-principal" href="#entrar">Entrar</a>
+              <a class="botao botao-secundario" href="#esqueci">Recuperar a senha</a>
+            </div>
+          </div>
+
+          <form id="form-cadastro" class="formulario" novalidate>
+            <label>Nome completo<input name="nome" autocomplete="name" required></label>
+            <div class="duas">
+              <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+              <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required></label>
+            </div>
+            <label>Profissão ou especialidade<select name="especialidade" required></select></label>
+            <div class="duas">
+              <label><span>Número do registro <span id="conselho" class="suave">(conselho)</span></span><input name="registroNumero" autocomplete="off" required></label>
+              <label>UF do registro<select name="registroUf" required></select></label>
+            </div>
+            <p class="dica">É por ele que seus pacientes reconhecem você.</p>
+            <div class="duas">
+              <label>Estado onde atende<select name="uf" required></select></label>
+              <label>Cidade<select name="municipioIbge" required></select></label>
+            </div>
+            <label>Clínica ou instituição (opcional)<input name="instituicao" maxlength="120"></label>
+            <div class="duas">
+              <label>Senha<input name="senha" type="password" autocomplete="new-password" required></label>
+              <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required></label>
+            </div>
+            <p class="dica">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e um símbolo (como ! @ # ?).</p>
+            <label class="aceite"><input name="aceite" type="checkbox"> <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">termos de uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+            <p id="aviso-cadastro" class="aviso" role="alert" hidden></p>
+            <button class="botao botao-principal" type="submit">Criar conta</button>
+          </form>
+          <p class="links-acesso"><span>Já tem conta? <a href="#entrar">Entrar</a></span></p>
+        </section>
+
+        <section id="vista-esqueci" hidden>
+          <h1>Recuperar a senha</h1>
+          <p class="acesso-sub">Informe o e-mail da conta. Enviamos um link para criar uma senha nova.</p>
+          <form id="form-esqueci" class="formulario" novalidate>
+            <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+            <p id="aviso-esqueci" class="aviso" role="status" hidden></p>
+            <button class="botao botao-principal" type="submit">Enviar o link</button>
+          </form>
+          <p class="links-acesso"><a href="#entrar">Voltar para a entrada</a></p>
+        </section>
+
+        <section id="vista-reenviar" hidden>
+          <h1>Confirme o seu e-mail</h1>
+          <p class="acesso-sub">A conta só entra depois de confirmar o e-mail. Podemos enviar o link de novo.</p>
+          <form id="form-reenviar" class="formulario" novalidate>
+            <label>E-mail<input id="reenviar-email" name="email" type="email" required></label>
+            <p id="aviso-reenviar" class="aviso" role="status" hidden></p>
+            <button class="botao botao-principal" type="submit">Reenviar o link</button>
+          </form>
+          <p class="links-acesso"><a href="#entrar">Voltar para a entrada</a></p>
+        </section>
+
+        <section id="vista-vinculo" hidden>
+          <h1>Você é um destes?</h1>
+          <p class="acesso-sub">Estes cadastros já estão na "Minha equipe" de pacientes e têm o seu registro ou e-mail. Se um deles é você, ele passa a usar os seus dados. A escolha é feita uma vez só.</p>
+          <ul id="lista-candidatos" class="lista-candidatos"></ul>
+          <p id="aviso-vinculo" class="aviso" role="alert" hidden></p>
+          <button id="nenhum-sou-eu" class="botao botao-secundario" type="button">Nenhum destes sou eu</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sistema -->
+  <div id="area-logada" class="app" hidden>
+    <aside class="lateral" id="lateral" aria-label="Menu do portal">
+      <a class="lateral-logo" href="#inicio">
+        <img src="../assets/img/logo.png" alt="Lympha">
+        <small>Área do Profissional</small>
+      </a>
+
+      <div class="seletor" id="seletor">
+        <span class="rotulo-lateral" id="seletor-rotulo">Paciente</span>
+        <button id="seletor-botao" class="seletor-botao" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="seletor-rotulo seletor-nome">
+          <span id="seletor-avatar" class="avatar sem-paciente">?</span>
+          <span class="seletor-texto"><b id="seletor-nome">Selecionar paciente</b><small id="seletor-nivel">Nenhum selecionado</small></span>
+          <svg class="ico"><use href="#i-abre"/></svg>
+        </button>
+        <div id="seletor-painel" class="seletor-painel" hidden>
+          <input id="seletor-busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar paciente" autocomplete="off">
+          <ul id="seletor-lista" class="seletor-lista" role="listbox" aria-label="Pacientes"></ul>
+        </div>
       </div>
 
-      <form id="form-cadastro" class="formulario" novalidate>
-        <label>Nome completo<input name="nome" autocomplete="name" required></label>
-        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-        <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required></label>
-        <label>Profissão ou especialidade<select name="especialidade" required></select></label>
-        <div class="duas">
-          <label><span>Número do registro <span id="conselho" class="suave">(conselho)</span></span><input name="registroNumero" autocomplete="off" required></label>
-          <label>UF do registro<select name="registroUf" required></select></label>
+      <nav class="navegacao">
+        <div class="menu-grupo">
+          <a class="menu-item" href="#inicio" data-rota="inicio"><svg class="ico"><use href="#i-inicio"/></svg>Início</a>
+          <a class="menu-item" href="#pacientes" data-rota="pacientes"><svg class="ico"><use href="#i-pacientes"/></svg>Pacientes</a>
         </div>
-        <p class="dica">O número do registro é obrigatório. Ele é conferido no site do seu conselho.</p>
-        <div class="duas">
-          <label>Estado onde atende<select name="uf" required></select></label>
-          <label>Cidade<select name="municipioIbge" required></select></label>
+        <div class="menu-grupo">
+          <span class="rotulo-lateral">Dados do paciente</span>
+          <a class="menu-item" href="#resumo" data-rota="resumo" data-paciente><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+          <a class="menu-item" href="#quadro" data-rota="quadro" data-paciente><svg class="ico"><use href="#i-quadro"/></svg>Quadro</a>
+          <a class="menu-item" href="#consultas" data-rota="consultas" data-paciente><svg class="ico"><use href="#i-agenda"/></svg>Consultas</a>
+          <a class="menu-item" href="#sessoes" data-rota="sessoes" data-paciente><svg class="ico"><use href="#i-sessao"/></svg>Sessões</a>
+          <a class="menu-item" href="#malhas" data-rota="malhas" data-paciente><svg class="ico"><use href="#i-malha"/></svg>Malhas</a>
+          <a class="menu-item" href="#perimetria" data-rota="perimetria" data-paciente><svg class="ico"><use href="#i-regua"/></svg>Perimetria</a>
+          <a class="menu-item" href="#peso" data-rota="peso" data-paciente><svg class="ico"><use href="#i-peso"/></svg>Peso</a>
+          <a class="menu-item" href="#sintomas" data-rota="sintomas" data-paciente><svg class="ico"><use href="#i-sintomas"/></svg>Sintomas</a>
         </div>
-        <label>Clínica ou instituição (opcional)<input name="instituicao" maxlength="120"></label>
-        <label>Senha<input name="senha" type="password" autocomplete="new-password" required></label>
-        <p class="dica">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e um símbolo (como ! @ # ?).</p>
-        <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required></label>
-        <label class="aceite"><input name="aceite" type="checkbox"> <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">termos de uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
-        <p id="aviso-cadastro" class="aviso" role="alert" hidden></p>
-        <button class="botao botao-principal" type="submit">Criar conta</button>
-      </form>
-      <p class="links-form">Já tem conta? <a href="#entrar">Entrar</a></p>
-    </section>
+        <div class="menu-grupo">
+          <span class="rotulo-lateral">Conta</span>
+          <a class="menu-item" href="#conta" data-rota="conta"><svg class="ico"><use href="#i-conta"/></svg>Meus dados</a>
+        </div>
+      </nav>
 
-    <!-- Esqueci a senha -->
-    <section id="vista-esqueci" hidden>
-      <h1>Recuperar a senha</h1>
-      <p class="atualizado">Informe o e-mail da conta. Enviamos um link para criar uma senha nova.</p>
-      <form id="form-esqueci" class="formulario" novalidate>
-        <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
-        <p id="aviso-esqueci" class="aviso" role="status" hidden></p>
-        <button class="botao botao-principal" type="submit">Enviar o link</button>
-      </form>
-      <p class="links-form"><a href="#entrar">Voltar para a entrada</a></p>
-    </section>
-
-    <!-- Reenviar a confirmação -->
-    <section id="vista-reenviar" hidden>
-      <h1>Confirme o seu e-mail</h1>
-      <p class="atualizado">A conta só entra depois de confirmar o e-mail. Podemos enviar o link de novo.</p>
-      <form id="form-reenviar" class="formulario" novalidate>
-        <label>E-mail<input id="reenviar-email" name="email" type="email" required></label>
-        <p id="aviso-reenviar" class="aviso" role="status" hidden></p>
-        <button class="botao botao-principal" type="submit">Reenviar o link</button>
-      </form>
-      <p class="links-form"><a href="#entrar">Voltar para a entrada</a></p>
-    </section>
-
-    <!-- Painel -->
-    <section id="vista-painel" hidden>
-      <h1 id="painel-nome"></h1>
-      <p class="atualizado"><span id="painel-especialidade"></span> · <span id="painel-registro"></span></p>
-      <p id="painel-verificacao" class="selo-estado"></p>
-      <p class="dica">Conta: <span id="painel-email"></span></p>
-
-      <div class="destaque">
-        <b>Pacientes.</b> O vínculo com pacientes ainda está sendo preparado. Quando estiver no ar, você poderá pedir acesso e o paciente decidirá se autoriza. Sem a autorização dele, você não vê nenhum dado.
+      <div class="lateral-conta">
+        <span id="lateral-avatar" class="avatar"></span>
+        <span class="seletor-texto"><b id="lateral-nome"></b><small id="lateral-especialidade"></small></span>
+        <button id="sair" class="botao-icone" type="button" aria-label="Sair da conta" title="Sair da conta"><svg class="ico"><use href="#i-sair"/></svg></button>
       </div>
+    </aside>
+    <div class="veu" id="veu"></div>
 
-      <h2>Seus dados</h2>
-      <form id="form-perfil" class="formulario" novalidate>
-        <label>Nome completo<input name="nome" required></label>
-        <label>Telefone com DDD<input name="telefone" type="tel" required></label>
-        <label>Clínica ou instituição<input name="instituicao" maxlength="120"></label>
-        <div class="duas">
-          <label>Estado onde atende<select name="uf" required></select></label>
-          <label>Cidade<select name="municipioIbge" required></select></label>
-        </div>
-        <p class="dica">Para trocar e-mail, profissão ou registro, fale com contato@lympha.com.br.</p>
-        <p id="aviso-perfil" class="aviso" role="status" hidden></p>
-        <button class="botao botao-principal" type="submit">Salvar</button>
-      </form>
-      <p class="links-form"><button id="sair" class="link-botao" type="button">Sair da conta</button></p>
-    </section>
-  </main>
+    <div class="area">
+      <header class="barra-topo">
+        <button id="abrir-menu" class="botao-icone so-celular" type="button" aria-label="Abrir menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+        <div class="topo-trilha" id="topo-trilha"></div>
+        <span id="topo-nivel" class="selo" hidden></span>
+      </header>
+
+      <main class="conteudo">
+        <!-- Início -->
+        <section id="vista-inicio" class="vista" hidden>
+          <div class="cabecalho-pagina">
+            <div><h1 id="inicio-ola"></h1><p class="subtitulo">Os pacientes que autorizaram você pelo app do Lympha.</p></div>
+          </div>
+          <p id="aviso-pacientes" class="aviso aviso-erro" role="alert" hidden></p>
+          <div class="grade-kpi">
+            <div class="bloco kpi"><span class="kpi-rotulo"><svg class="ico"><use href="#i-pacientes"/></svg>Pacientes</span><span class="kpi-valor" id="kpi-total">0</span><span class="kpi-nota">autorizaram o seu acesso</span></div>
+            <div class="bloco kpi"><span class="kpi-rotulo"><svg class="ico"><use href="#i-mais"/></svg>Podem receber registros</span><span class="kpi-valor" id="kpi-inserir">0</span><span class="kpi-nota">você pode inserir dados</span></div>
+            <div class="bloco kpi"><span class="kpi-rotulo"><svg class="ico"><use href="#i-regua"/></svg>Podem ser corrigidos</span><span class="kpi-valor" id="kpi-atualizar">0</span><span class="kpi-nota">você pode atualizar dados</span></div>
+          </div>
+          <div class="grade-2">
+            <div class="bloco">
+              <div class="cartao-topo"><h2>Seus pacientes</h2><a class="link-acao" href="#pacientes">Ver todos</a></div>
+              <div id="inicio-pacientes"></div>
+            </div>
+            <div class="bloco">
+              <div class="cartao-topo"><h2>Como o acesso funciona</h2></div>
+              <div class="cartao-corpo">
+                <ol class="passos">
+                  <li><span><b>O paciente põe você na equipe</b>Em "Minha equipe", no app do Lympha.</span></li>
+                  <li><span><b>Ele escolhe o que você pode fazer</b>Ver, inserir ou atualizar os dados.</span></li>
+                  <li><span><b>O paciente aparece aqui</b>E pode retirar o acesso quando quiser.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pacientes -->
+        <section id="vista-pacientes" class="vista" hidden>
+          <div class="cabecalho-pagina">
+            <div><h1>Pacientes</h1><p class="subtitulo" id="pacientes-total"></p></div>
+            <label class="busca" aria-label="Buscar paciente"><svg class="ico"><use href="#i-busca"/></svg><input id="pacientes-busca" type="search" placeholder="Buscar pelo nome" autocomplete="off"></label>
+          </div>
+          <div class="bloco" id="pacientes-lista"></div>
+        </section>
+
+        <!-- Dados de um paciente -->
+        <section id="vista-paciente" class="vista" hidden>
+          <div class="cabecalho-pagina">
+            <span id="paciente-avatar" class="avatar grande"></span>
+            <div><h1 id="paciente-nome"></h1><p class="subtitulo" id="paciente-sub"></p></div>
+            <button id="paciente-acao" class="botao botao-principal" type="button" hidden></button>
+          </div>
+          <nav class="abas-celular" aria-label="Dados do paciente">
+            <a class="filtro" href="#resumo" data-aba="resumo">Resumo</a>
+            <a class="filtro" href="#sessoes" data-aba="sessoes">Sessões</a>
+            <a class="filtro" href="#malhas" data-aba="malhas">Malhas</a>
+            <a class="filtro" href="#perimetria" data-aba="perimetria">Perimetria</a>
+            <a class="filtro" href="#peso" data-aba="peso">Peso</a>
+            <a class="filtro" href="#sintomas" data-aba="sintomas">Sintomas</a>
+          </nav>
+          <p id="aviso-paciente" class="aviso aviso-erro" role="alert" hidden></p>
+          <div id="conteudo-paciente" class="vista"></div>
+        </section>
+
+        <!-- Meus dados -->
+        <section id="vista-conta" class="vista" hidden>
+          <div class="cabecalho-pagina"><div><h1>Meus dados</h1><p class="subtitulo">É assim que os pacientes encontram você.</p></div></div>
+          <div class="grade-2">
+            <div class="bloco">
+              <div class="cartao-topo"><h2>Dados de atendimento</h2></div>
+              <div class="cartao-corpo">
+                <form id="form-perfil" class="formulario" novalidate>
+                  <label>Nome completo<input name="nome" required></label>
+                  <div class="duas">
+                    <label>Telefone com DDD<input name="telefone" type="tel" required></label>
+                    <label>Clínica ou instituição<input name="instituicao" maxlength="120"></label>
+                  </div>
+                  <div class="duas">
+                    <label>Estado onde atende<select name="uf" required></select></label>
+                    <label>Cidade<select name="municipioIbge" required></select></label>
+                  </div>
+                  <p id="aviso-perfil" class="aviso" role="status" hidden></p>
+                  <div><button class="botao botao-principal" type="submit">Salvar alterações</button></div>
+                </form>
+              </div>
+            </div>
+            <div class="bloco perfil-cartao">
+              <span id="conta-avatar" class="avatar grande"></span>
+              <h2 id="conta-nome"></h2>
+              <span class="selo" id="conta-verificacao" hidden>Registro verificado</span>
+              <dl class="perfil-dados">
+                <div><dt>Profissão</dt><dd id="conta-especialidade"></dd></div>
+                <div><dt>Registro</dt><dd id="conta-registro"></dd></div>
+                <div><dt>E-mail</dt><dd id="conta-email"></dd></div>
+              </dl>
+              <p class="dica" style="margin-top:14px">Para trocar e-mail, profissão ou registro, fale com contato@lympha.com.br.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="janela" class="janela" aria-labelledby="janela-titulo">
+    <form id="janela-form" novalidate>
+      <div class="janela-topo">
+        <h2 id="janela-titulo"></h2>
+        <button id="janela-x" class="botao-icone" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-fechar"/></svg></button>
+      </div>
+      <div class="janela-corpo">
+        <div id="janela-campos" class="formulario"></div>
+        <p id="aviso-janela" class="aviso" role="alert" hidden></p>
+      </div>
+      <div class="janela-rodape">
+        <button id="janela-cancelar" class="botao botao-secundario" type="button">Cancelar</button>
+        <button id="janela-salvar" class="botao botao-principal" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/desenho-do-membro.js"></script>
   <script src="../assets/js/profissional.js"></script>
 </body>
 </html>

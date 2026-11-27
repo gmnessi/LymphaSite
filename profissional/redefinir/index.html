@@ -11,20 +11,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/estilo.css">
+  <link rel="stylesheet" href="../../assets/css/portal.css">
 </head>
-<body data-pagina="redefinir">
-  <main class="documento portal">
-    <a class="voltar" href="../../"><img src="../../assets/img/icone-192.png" alt="">Lympha</a>
-    <h1>Criar senha nova</h1>
-    <form id="form-redefinir" class="formulario" novalidate>
-      <label>Senha nova<input name="senha" type="password" autocomplete="new-password" required></label>
-      <p class="dica">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e um símbolo (como ! @ # ?).</p>
-      <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required></label>
-      <p id="aviso-redefinir" class="aviso" role="alert" hidden></p>
-      <button class="botao botao-principal" type="submit">Salvar a senha</button>
-    </form>
-    <p id="ir-entrar" hidden><a class="botao botao-principal" href="../#entrar">Entrar na Área do Profissional</a></p>
-  </main>
+<body data-pagina="redefinir" class="pp">
+  <div class="acesso">
+    <aside class="acesso-marca">
+      <a class="acesso-logo" href="../../"><img src="../../assets/img/icone-192.png" alt="">Lympha</a>
+      <div><h2>O acompanhamento do seu paciente, entre uma consulta e outra.</h2></div>
+      <p class="acesso-rodape">Área do Profissional</p>
+    </aside>
+    <main class="acesso-corpo">
+      <div class="acesso-caixa">
+        <h1>Criar senha nova</h1>
+        <p class="acesso-sub">Escolha a senha que vai usar para entrar.</p>
+        <form id="form-redefinir" class="formulario" novalidate>
+          <label>Senha nova<input name="senha" type="password" autocomplete="new-password" required></label>
+          <p class="dica">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e um símbolo (como ! @ # ?).</p>
+          <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required></label>
+          <p id="aviso-redefinir" class="aviso" role="alert" hidden></p>
+          <button class="botao botao-principal" type="submit">Salvar a senha</button>
+        </form>
+        <p id="ir-entrar" style="margin-top:16px" hidden><a class="botao botao-principal" href="../#entrar">Entrar na Área do Profissional</a></p>
+      </div>
+    </main>
+  </div>
   <script src="../../assets/js/profissional.js"></script>
 </body>
 </html>
