@@ -7,7 +7,7 @@
 (function () {
   // Endereço da API em produção. Troque aqui se ele mudar. Em localhost o
   // portal fala com o servidor local.
-  var API_PRODUCAO = 'https://lympha-api.onrender.com';
+  var API_PRODUCAO = 'https://api.lympha.com.br';
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API = LOCAL ? 'http://localhost:8080' : API_PRODUCAO;
 
