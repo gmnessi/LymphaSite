@@ -8,9 +8,13 @@
   // Endereço da API em produção. Troque aqui se ele mudar. Em localhost o
   // portal fala com o servidor local.
   var API_PRODUCAO = 'https://lympha-api.onrender.com';
-  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? 'http://localhost:8080'
-    : API_PRODUCAO;
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var API = LOCAL ? 'http://localhost:8080' : API_PRODUCAO;
+
+  // Firebase Auth (tenant dos profissionais). A chave é a do app web "Lympha
+  // Portal": pública por natureza. O servidor local usa o tenant de teste.
+  var FIREBASE_CHAVE = 'AIzaSyCJwQTanysJjeC0QwW4nuv0FV9DZFLp-mE';
+  var FIREBASE_TENANT = LOCAL ? 'profissionais-teste-l787v' : 'profissionais-01thg';
 
   var ESPECIALIDADES = [
     ['cirurgiao_plastico', 'Cirurgião plástico', 'CRM'],
@@ -39,19 +43,48 @@
     try {
       sessionStorage.removeItem('pro_acesso');
       sessionStorage.removeItem('pro_renovar');
+      sessionStorage.removeItem('fb_id');
+      sessionStorage.removeItem('fb_renovar');
       sessionStorage.removeItem('pro_paciente');
     } catch (e) { /* nada */ }
   }
+  // Guarda a sessão de sempre e, se o servidor mandou o firebaseToken, abre a
+  // sessão do Firebase com ele (pela API REST — o portal não usa bibliotecas).
+  // Sem ela, as chamadas seguem com o token antigo: nada quebra na migração.
   function guardarSessao(dados) {
     guardar('pro_acesso', dados.accessToken);
     guardar('pro_renovar', dados.refreshToken);
+    if (!dados.firebaseToken) return Promise.resolve();
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + FIREBASE_CHAVE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: dados.firebaseToken, tenantId: FIREBASE_TENANT, returnSecureToken: true })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (s && s.idToken) { guardar('fb_id', s.idToken); guardar('fb_renovar', s.refreshToken); }
+    }, function () { /* sem a do Firebase, fica a de sempre */ });
+  }
+
+  // ID token novo do Firebase (o anterior venceu). true se renovou.
+  function renovarFirebase() {
+    if (!ler('fb_renovar')) return Promise.resolve(false);
+    return fetch('https://securetoken.googleapis.com/v1/token?key=' + FIREBASE_CHAVE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(ler('fb_renovar'))
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (!s || !s.id_token) return false;
+      guardar('fb_id', s.id_token);
+      guardar('fb_renovar', s.refresh_token);
+      return true;
+    }, function () { return false; });
   }
 
   // ---------- API
 
   function requisitar(metodo, caminho, corpo, comSessao) {
     var cabecalhos = { 'Content-Type': 'application/json' };
-    if (comSessao && ler('pro_acesso')) cabecalhos.Authorization = 'Bearer ' + ler('pro_acesso');
+    var token = ler('fb_id') || ler('pro_acesso');
+    if (comSessao && token) cabecalhos.Authorization = 'Bearer ' + token;
 
     return fetch(API + caminho, {
       method: metodo,
@@ -67,14 +100,21 @@
     });
   }
 
-  // Pede de novo uma vez se o token de acesso venceu.
+  // Pede de novo uma vez se o token venceu: primeiro renova o do Firebase;
+  // sem ele, a sessão antiga (que também traz o firebaseToken).
   function comSessao(metodo, caminho, corpo) {
     return requisitar(metodo, caminho, corpo, true).then(function (r) {
-      if (r.status !== 401 || !ler('pro_renovar')) return r;
-      return requisitar('POST', '/api/v1/pro/renovar', { refreshToken: ler('pro_renovar') }).then(function (n) {
-        if (!n.ok) { limparSessao(); return r; }
-        guardarSessao(n.dados);
-        return requisitar(metodo, caminho, corpo, true);
+      if (r.status !== 401) return r;
+      return renovarFirebase().then(function (renovou) {
+        if (renovou) return requisitar(metodo, caminho, corpo, true);
+        try { sessionStorage.removeItem('fb_id'); } catch (e) { /* nada */ }
+        if (!ler('pro_renovar')) return r;
+        return requisitar('POST', '/api/v1/pro/renovar', { refreshToken: ler('pro_renovar') }).then(function (n) {
+          if (!n.ok) { limparSessao(); return r; }
+          return guardarSessao(n.dados).then(function () {
+            return requisitar(metodo, caminho, corpo, true);
+          });
+        });
       });
     });
   }
@@ -320,9 +360,10 @@
       requisitar('POST', '/api/v1/pro/login', { email: valor(form, 'email'), senha: form.elements.senha.value }).then(function (r) {
         ocupado(form, false);
         if (r.ok) {
-          guardarSessao(r.dados);
-          form.reset();
-          entrarNoSistema(r.dados.conta);
+          guardarSessao(r.dados).then(function () {
+            form.reset();
+            entrarNoSistema(r.dados.conta);
+          });
           return;
         }
         if (r.dados && r.dados.erro && r.dados.erro.codigo === 'email_nao_confirmado') {
